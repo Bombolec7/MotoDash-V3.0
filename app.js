@@ -287,10 +287,9 @@
     if (!window.L || appState.map) return;
     const element = $('historyMap');
     appState.map = L.map(element, { zoomControl: true, attributionControl: true, preferCanvas: true }).setView([46.6, 2.4], 5);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
     }).addTo(appState.map);
     appState.mapLayer = L.layerGroup().addTo(appState.map);
     appState.map.on('click', (event) => {
